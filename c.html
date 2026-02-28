@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Constable Personal Portal - Professional</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #1a365d;
+      --primary-light: #2c5282;
+      --secondary: #ca2a2a;
+      --accent: #d69e2e;
+      --success: #296d4d;
+      --warning: #c05621;
+      --bg-light: #f7fafc;
+      --bg-dark: #1a202c; 
+      --card-light: #ffffff;
+      --card-dark: #2d3748;
+      --text-light: #2d3748;
+      --text-dark: #e2e8f0;
+      --border-light: #e2e8f0;
+      --border-dark: #525f76;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+    body { font-family: 'Inter', Arial, sans-serif; margin: 0; background: var(--bg-light); color: var(--text-light); transition: 0.3s; min-height: 100vh; }
+    /* Header */
+    header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white; padding: 0; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-lg); }
+    .header-top { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; flex-wrap: wrap; gap: 10px; }
+    .header-title { display: flex; align-items: center; gap: 15px; }
+    .header-badge { width: 50px; height: 50px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    .header-text h1 { font-size: 18px; font-weight: 700; }
+    .header-text p { font-size: 12px; opacity: 0.8; }
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .header-btn { padding: 10px 15px; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.3s; }
+    .btn-sos { background: var(--secondary); color: white; animation: sosPulse 1.5s infinite; }
+    @keyframes sosPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(197, 48, 48, 0.4); } 50% { box-shadow: 0 0 0 10px rgba(197, 48, 48, 0); } }
+    .btn-dark { background: rgba(255,255,255,0.1); color: white; }
+    .btn-dark:hover { background: rgba(255,255,255,0.2); }
+
+    /* Main Content */
+    main { padding: 20px; max-width: 1400px; margin: 0 auto; }
+    
+    /* Section styling */
+    .section { margin-bottom: 30px; }
+    .section-title { 
+      font-size: 20px; 
+      font-weight: 600; 
+      color: var(--primary); 
+      margin-bottom: 15px; 
+      padding-bottom: 10px;
+      border-bottom: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Cards */
+    .card { background: var(--card-light); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow); border: 1px solid var(--border-light); transition: all 0.3s; }
+    .card:hover { box-shadow: var(--shadow-lg); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border-light); }
+    .card-title { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+
+    /* Stats Grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px; }
+    .stat-card { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white; padding: 20px; border-radius: 12px; text-align: center; box-shadow: var(--shadow); }
+    .stat-card:nth-child(2) { background: linear-gradient(135deg, var(--secondary) 0%, #9b2c2c 100%); }
+    .stat-card:nth-child(3) { background: linear-gradient(135deg, var(--success) 0%, #2f855a 100%); }
+    .stat-card:nth-child(4) { background: linear-gradient(135deg, var(--warning) 0%, #9c4221 100%); }
+    .stat-number { font-size: 32px; font-weight: 700; }
+    .stat-label { font-size: 14px; opacity: 0.9; margin-top: 5px; }
+
+    /* Quick Actions */
+    .quick-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .quick-btn { padding: 15px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.3s; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .quick-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .quick-btn span { font-size: 24px; }
+
+    /* Form Elements */
+    textarea, input, select { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid var(--border-light); border-radius: 8px; font-family: inherit; font-size: 14px; transition: all 0.3s; }
+    textarea:focus, input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.1); }
+    textarea { min-height: 100px; resize: vertical; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; background: var(--card-light); border-radius: 8px; overflow: hidden; }
+    table, th, td { border: 1px solid var(--border-light); }
+    th { background: var(--primary); color: white; padding: 12px; text-align: left; font-weight: 600; }
+    td { padding: 12px; }
+    tr:nth-child(even) { background: rgba(0,0,0,0.02); }
+    tr:hover { background: rgba(214, 158, 46, 0.05); }
+
+    /* Buttons */
+    .btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.3s; display: inline-flex; align-items: center; gap: 5px; }
+    .btn:hover { background: var(--primary-light); transform: translateY(-1px); }
+    .btn-danger { background: var(--secondary); }
+    .btn-danger:hover { background: #9b2c2c; }
+    .btn-success { background: var(--success); }
+    .btn-success:hover { background: #2f855a; }
+
+    /* Helplines */
+    .helpline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+    .helpline-card { background: var(--card-light); border-radius: 10px; padding: 15px; display: flex; align-items: center; gap: 15px; border-left: 4px solid var(--primary); box-shadow: var(--shadow); }
+    .helpline-icon { width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    .helpline-info h4 { font-size: 14px; margin-bottom: 5px; }
+    .helpline-info a { font-size: 18px; font-weight: 700; color: var(--primary); text-decoration: none; }
+
+    /* Profile Card */
+    .profile-card { text-align: center; padding: 30px; }
+    .profile-card img { width: 180px; height: 180px; border-radius: 50%; margin: 20px; border: 4px solid var(--accent); object-fit: cover; box-shadow: var(--shadow-lg); }
+    .profile-card h2 { margin: 15px 0 10px; color: var(--primary); font-size: 24px; }
+    .profile-card p { margin: 8px 0; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .profile-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; text-align: left; }
+    .profile-info-item { background: var(--bg-light); padding: 15px; border-radius: 10px; }
+    .profile-info-item label { font-size: 12px; opacity: 0.7; display: block; margin-bottom: 5px; }
+    .profile-info-item span { font-size: 16px; font-weight: 600; }
+
+    /* Lock Screen */
+    #lockScreen {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, #0d3b75, #09294f);
+      color: white; display: flex;
+      justify-content: center; align-items: center;
+      flex-direction: column;
+      animation: fadeIn 1s ease-in-out;
+    }
+    #lockBox {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+      animation: slideUp 1s ease-in-out;
+    }
+    #lockBox h2 {
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+    #lockBox .icon {
+      font-size: 50px;
+      margin-bottom: 10px;
+    }
+    #lockScreen input {
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 10px;
+      font-size: 18px;
+      text-align: center;
+      width: 200px;
+      letter-spacing: 5px;
+      font-weight: bold;
+      background: #fff;
+      color: #0d3b75;
+    }
+    #lockScreen button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #fff;
+      color: #0d3b75;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #lockScreen button:hover {
+      background: #ffd700;
+      color: #000;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    @keyframes slideUp {
+      from {transform: translateY(50px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+
+    /* Dark mode */
+    body.dark { background: #1e1e1e; color: white; }
+    body.dark .card { background: #2d3748; border-color: #4a5568; }
+    body.dark .section-title { color: #e2e8f0; }
+    body.dark textarea, body.dark input, body.dark select { background: #2d3748; color: white; border-color: #4a5568; }
+    body.dark table { background: #2d3748; }
+    body.dark th { background: #1a365d; }
+    body.dark td { border-color: #4a5568; }
+    body.dark .helpline-card { background: #2d3748; }
+    body.dark .profile-info-item { background: #2d3748; }
+    body.dark .btn { background: #4a5568; }
+    body.dark header { background: #000; }
+
+    /* Profile */
+    .profile-card { text-align: center; }
+    .profile-card img { width: 200px; border-radius: 50%; margin: 20px; border: 3px solid #0d3b75; }
+    .profile-card h2 { margin: 10px 0; }
+    .profile-card p { margin: 5px 0; font-size: 16px; }
+
+    /* Two column layout */
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px; }
+  </style>
+</head>
+<body>
+  <!-- Lock Screen -->
+  <div id="lockScreen">
+    <div id="lockBox">
+      <div class="icon">🛡️</div>
+      <h2>Enter Security PIN</h2>
+      <input type="password" id="pinInput" placeholder="••••">
+      <br>
+      <button onclick="unlock()">Unlock</button>
+      <p id="lockMsg"></p>
+      <p style="margin-top:15px;font-size:13px;opacity:0.8;">First time? Set PIN in settings.</p>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" style="display:none;">
+    <header>
+      <div class="header-top">
+        <div class="header-title">
+          <div class="header-badge">🛡️</div>
+          <div class="header-text">
+            <h1>Constable Personal Portal</h1>
+            <p>Telangana State Police - Dichpally PS</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="header-btn btn-sos" onclick="sosAlert()">🚨 SOS</button>
+          <button class="header-btn btn-dark" onclick="toggleDarkMode()">🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+    <!-- Dashboard Stats -->
+    <section class="section" id="dashboard">
+      <h2 class="section-title">🏠 Dashboard Overview</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="statDuties">0</div>
+          <div class="stat-label">📅 Duties</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="statFIR">0</div>
+          <div class="stat-label">📋 FIRs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="statCases">0</div>
+          <div class="stat-label">📁 Active Cases</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="statCourt">0</div>
+          <div class="stat-label">⚖️ Court Dates</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="statDiary">0</div>
+          <div class="stat-label">📓 Diary</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">95%</div>
+          <div class="stat-label">✅ Attendance</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚡ Quick Actions</div>
+        </div>
+        <div class="quick-actions">
+          <button class="quick-btn" style="background:#fef3c7;color:#92400e" onclick="window.location.href='tel:100'">
+            <span>🚨</span>Call 100
+          </button>
+          <button class="quick-btn" style="background:#dbeafe;color:#1e40af" onclick="window.location.href='tel:112'">
+            <span>📞</span>Dial 112
+          </button>
+          <button class="quick-btn" style="background:#dcfce7;color:#166534" onclick="window.open('https://maps.google.com','_blank')">
+            <span>🗺️</span>Maps
+          </button>
+          <button class="quick-btn" style="background:#fce7f3;color:#9d174d" onclick="document.getElementById('duty').scrollIntoView({behavior:'smooth'})">
+            <span>📅</span>Add Duty
+          </button>
+          <button class="quick-btn" style="background:#e0e7ff;color:#3730a3" onclick="document.getElementById('notes').scrollIntoView({behavior:'smooth'})">
+            <span>📝</span>New Note
+          </button>
+          <button class="quick-btn" style="background:#fed7aa;color:#9a3412" onclick="document.getElementById('contacts').scrollIntoView({behavior:'smooth'})">
+            <span>📇</span>Contacts
+          </button>
+        </div>
+      </div>
+
+      <!-- Emergency Helplines -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🚨 Emergency Helplines</div>
+        </div>
+        <div class="helpline-grid">
+          <div class="helpline-card">
+            <div class="helpline-icon">🚔</div>
+            <div class="helpline-info">
+              <h4>Police Control Room</h4>
+              <a href="tel:100">100</a>
+            </div>
+          </div>
+          <div class="helpline-card">
+            <div class="helpline-icon">🚑</div>
+            <div class="helpline-info">
+              <h4>Ambulance</h4>
+              <a href="tel:108">108</a>
+            </div>
+          </div>
+          <div class="helpline-card">
+            <div class="helpline-icon">🚒</div>
+            <div class="helpline-info">
+              <h4>Fire Department</h4>
+              <a href="tel:101">101</a>
+            </div>
+          </div>
+          <div class="helpline-card">
+            <div class="helpline-icon">👩</div>
+            <div class="helpline-info">
+              <h4>Women Helpline</h4>
+              <a href="tel:181">181</a>
+            </div>
+          </div>
+          <div class="helpline-card">
+            <div class="helpline-icon">👶</div>
+            <div class="helpline-info">
+              <h4>Child Helpline</h4>
+              <a href="tel:1098">1098</a>
+            </div>
+          </div>
+          <div class="helpline-card">
+            <div class="helpline-icon">📱</div>
+            <div class="helpline-info">
+              <h4>Emergency SOS</h4>
+              <a href="tel:112">112</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="section" id="profile">
+      <h2 class="section-title">👮 Profile</h2>
+      <div class="card">
+        <div class="profile-card">
+          <img src="dad.jpg" alt="Profile Photo">
+          <h2>Siridoshi Prabhakar</h2>
+          <p>🏆 <strong>Police Constable</strong></p>
+        </div>
+        <div class="profile-info-grid">
+          <div class="profile-info-item">
+            <label>🏢 Police Station</label>
+            <span>Dichpally PS</span>
+          </div>
+          <div class="profile-info-item">
+            <label>📍 Location</label>
+            <span>Dichpally, Nizamabad</span>
+          </div>
+          <div class="profile-info-item">
+            <label>📞 Phone Number</label>
+            <span>9908797353</span>
+          </div>
+          <div class="profile-info-item">
+            <label>🏛️ District</label>
+            <span>Nizamabad District</span>
+          </div>
+          <div class="profile-info-item">
+            <label>👮 Department</label>
+            <span>Telangana State Police</span>
+          </div>
+          <div class="profile-info-item">
+            <label>📅 Status</label>
+            <span style="color: var(--success);">Active Duty</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two Column Layout for Forms -->
+    <div class="two-col">
+      <!-- Duty Schedule -->
+      <section class="section" id="duty">
+        <h2 class="section-title">📅 Duty Schedule</h2>
+        <div class="card">
+          <form onsubmit="addDuty(event)">
+            <input type="date" id="dutyDate" required>
+            <input type="time" id="dutyTime" required>
+            <input type="text" id="dutyPlace" placeholder="Location/Beat Area" required>
+            <select id="dutyType">
+              <option value="General">General Duty</option>
+              <option value="Night">Night Duty</option>
+              <option value="Patrol">Patrol Duty</option>
+              <option value="VIP">VIP Security</option>
+              <option value="Traffic">Traffic Duty</option>
+            </select>
+            <button class="btn">Add Duty</button>
+          </form>
+          <table>
+            <thead><tr><th>Date</th><th>Time</th><th>Location</th><th>Type</th><th>Action</th></tr></thead>
+            <tbody id="dutyList"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Court Dates -->
+      <section class="section" id="court">
+        <h2 class="section-title">⚖️ Court Attendance</h2>
+        <div class="card">
+          <form onsubmit="addCourt(event)">
+            <input type="text" id="courtCase" placeholder="Case Number" required>
+            <input type="text" id="courtName" placeholder="Court Name" required>
+            <input type="date" id="courtDate" required>
+            <input type="time" id="courtTime" required>
+            <input type="text" id="courtAccused" placeholder="Accused Name">
+            <select id="courtStatus">
+              <option value="Scheduled">Scheduled</option>
+              <option value="Attended">Attended</option>
+              <option value="Postponed">Postponed</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <button class="btn">Add Court Date</button>
+          </form>
+          <table>
+            <thead><tr><th>Case No.</th><th>Court</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="courtList"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Daily Diary -->
+      <section class="section" id="diary">
+        <h2 class="section-title">📓 Daily Diary</h2>
+        <div class="card">
+          <form onsubmit="addDiary(event)">
+            <input type="date" id="diaryDate" required>
+            <input type="time" id="diaryTime" required>
+            <select id="diaryType">
+              <option value="General">General Entry</option>
+              <option value="Incident">Incident Report</option>
+              <option value="Complaint">Complaint Received</option>
+              <option value="Investigation">Investigation Update</option>
+              <option value="Patrol">Patrol Activity</option>
+            </select>
+            <textarea id="diaryEntry" placeholder="Enter details..." required></textarea>
+            <button class="btn">Add Entry</button>
+          </form>
+          <table>
+            <thead><tr><th>Date</th><th>Time</th><th>Type</th><th>Entry</th><th>Action</th></tr></thead>
+            <tbody id="diaryList"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Vehicle Check -->
+      <section class="section" id="vehicle">
+        <h2 class="section-title">🚗 Vehicle Check Log</h2>
+        <div class="card">
+          <form onsubmit="addVehicle(event)">
+            <input type="text" id="vehicleNumber" placeholder="Vehicle Number (TS 12 AB 1234)" required>
+            <select id="vehicleType">
+              <option value="Two Wheeler">Two Wheeler</option>
+              <option value="Three Wheeler">Three Wheeler</option>
+              <option value="Four Wheeler">Four Wheeler</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Other">Other</option>
+            </select>
+            <input type="text" id="vehicleOwner" placeholder="Owner Name">
+            <input type="text" id="vehicleLocation" placeholder="Check Location" required>
+            <select id="vehicleResult">
+              <option value="Cleared">Cleared</option>
+              <option value="Challan Issued">Challan Issued</option>
+              <option value="Detained">Detained</option>
+              <option value="Seized">Seized</option>
+            </select>
+            <textarea id="vehicleNotes" placeholder="Additional notes..."></textarea>
+            <button class="btn">Add Vehicle Check</button>
+          </form>
+          <table>
+            <thead><tr><th>Vehicle No.</th><th>Type</th><th>Owner</th><th>Location</th><th>Result</th><th>Action</th></tr></thead>
+            <tbody id="vehicleList"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FIR Management -->
+      <section class="section" id="fir">
+        <h2 class="section-title">📋 FIR Management</h2>
+        <div class="card">
+          <form onsubmit="addFIR(event)">
+            <input type="text" id="firNumber" placeholder="FIR Number" required>
+            <input type="date" id="firDate" required>
+            <input type="text" id="firComplainant" placeholder="Complainant Name" required>
+            <input type="text" id="firSubject" placeholder="Subject/Offense" required>
+            <select id="firStatus">
+              <option value="Registered">Registered</option>
+              <option value="Under Investigation">Under Investigation</option>
+              <option value="Closed">Closed</option>
+            </select>
+            <button class="btn">Register FIR</button>
+          </form>
+          <table><thead><tr><th>FIR No.</th><th>Date</th><th>Complainant</th><th>Status</th><th>Action</th></tr></thead><tbody id="firList"></tbody></table>
+        </div>
+      </section>
+
+      <!-- Case Files -->
+      <section class="section" id="cases">
+        <h2 class="section-title">📁 Case Files</h2>
+        <div class="card">
+          <form onsubmit="addCase(event)">
+            <input type="text" id="caseNumber" placeholder="Case Number" required>
+            <input type="text" id="caseTitle" placeholder="Case Title" required>
+            <select id="caseStatus"><option value="Active">Active</option><option value="Closed">Closed</option></select>
+            <button class="btn">Add Case</button>
+          </form>
+          <table><thead><tr><th>Case No.</th><th>Title</th><th>Status</th><th>Action</th></tr></thead><tbody id="caseList"></tbody></table>
+        </div>
+      </section>
+
+      <!-- Reports -->
+      <section class="section" id="reports">
+        <h2 class="section-title">📊 Reports</h2>
+        <div class="card">
+          <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap;">
+            <button class="btn" onclick="generateReport('daily')">📅 Daily</button>
+            <button class="btn" onclick="generateReport('weekly')">📆 Weekly</button>
+            <button class="btn" onclick="generateReport('monthly')">🗓️ Monthly</button>
+          </div>
+          <div id="reportContent" style="background:var(--bg-light);padding:15px;border-radius:8px;">
+            <p>Select a report type to generate.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Training -->
+      <section class="section" id="training">
+        <h2 class="section-title">🎓 Training</h2>
+        <div class="card">
+          <div style="background:var(--bg-light);padding:15px;border-radius:8px;">
+            <h4>Available Training Courses</h4>
+            <div style="margin-top:10px;">
+              <div style="padding:10px;background:white;border-radius:6px;margin:5px 0;">📖 Cyber Crime Investigation</div>
+              <div style="padding:10px;background:white;border-radius:6px;margin:5px 0;">📖 Human Rights & Policing</div>
+              <div style="padding:10px;background:white;border-radius:6px;margin:5px 0;">📖 First Aid & Emergency Response</div>
+              <div style="padding:10px;background:white;border-radius:6px;margin:5px 0;">📖 Traffic Management</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievements -->
+      <section class="section" id="achievements">
+        <h2 class="section-title">🏆 Achievements</h2>
+        <div class="card">
+          <div style="display:grid;gap:10px;">
+            <div style="display:flex;align-items:center;gap:15px;padding:15px;background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:8px;">
+              <span style="font-size:30px;">🏅</span>
+              <div><strong>Best Constable Award</strong><br><span style="font-size:12px;opacity:0.7;">January 2025</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:15px;padding:15px;background:linear-gradient(135deg,#dcfce7,#bbf7d0);border-radius:8px;">
+              <span style="font-size:30px;">⭐</span>
+              <div><strong>Commendation for Exemplary Service</strong><br><span style="font-size:12px;opacity:0.7;">August 2024</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Evidence -->
+      <section class="section" id="evidence">
+        <h2 class="section-title">🔐 Evidence Locker</h2>
+        <div class="card">
+          <form onsubmit="addEvidence(event)">
+            <input type="text" id="evidenceCase" placeholder="Related Case Number" required>
+            <input type="text" id="evidenceName" placeholder="Evidence Name" required>
+            <select id="evidenceType">
+              <option value="Document">Document</option>
+              <option value="Photo">Photo</option>
+              <option value="Video">Video</option>
+              <option value="Audio">Audio</option>
+              <option value="Physical">Physical Item</option>
+            </select>
+            <textarea id="evidenceDesc" placeholder="Description..."></textarea>
+            <button class="btn">Add Evidence</button>
+          </form>
+          <table><thead><tr><th>Case</th><th>Name</th><th>Type</th><th>Action</th></tr></thead><tbody id="evidenceList"></tbody></table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Notes Section -->
+    <section class="section" id="notes">
+      <h2 class="section-title">📝 Notes</h2>
+      <div class="card">
+        <textarea id="noteText" placeholder="Write your note..."></textarea>
+        <button class="btn" onclick="saveNote()">Save Note</button>
+        <ul id="notesList" style="margin-top:15px;list-style:none;padding:0;"></ul>
+      </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section class="section" id="contacts">
+      <h2 class="section-title">📞 Contacts</h2>
+      <div class="card">
+        <form onsubmit="addContact(event)">
+          <input type="text" id="contactName" placeholder="Name" required>
+          <input type="text" id="contactNumber" placeholder="Phone" required>
+          <input type="text" id="contactRole" placeholder="Role/Designation">
+          <button class="btn">Add Contact</button>
+        </form>
+        <table>
+          <thead><tr><th>Name</th><th>Number</th><th>Role</th><th>Action</th></tr></thead>
+          <tbody id="contactList"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Settings Section -->
+    <section class="section" id="settings">
+      <h2 class="section-title">⚙️ Settings</h2>
+      <div class="card">
+        <p>Set or change your PIN:</p>
+        <input type="password" id="newPin" placeholder="Enter new PIN">
+        <button class="btn" onclick="setPin()">Save PIN</button>
+        <p id="pinMsg"></p>
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border-light);">
+        <button class="btn" onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
+        <br><br>
+        <button class="btn btn-danger" onclick="clearAllData()">🗑️ Clear All Data</button>
+      </div>
+    </section>
+    </main>
+  </div>
+
+  <script>
+    // Auto lock after 2 minutes
+    let lockTimer;
+    function resetLockTimer() {
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(() => {
+        document.getElementById("app").style.display = "none";
+        document.getElementById("lockScreen").style.display = "flex";
+      }, 120000);
+    }
+    document.addEventListener("mousemove", resetLockTimer);
+    document.addEventListener("keydown", resetLockTimer);
+
+    // Dark Mode
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("darkMode", document.body.classList.contains("dark"));
+    }
+
+    // SOS Alert
+    function sosAlert() {
+      if (confirm("🚨 EMERGENCY SOS\n\nCall 112 Emergency Services?")) {
+        window.location.href = 'tel:112';
+      }
+    }
+
+    // Clear All Data
+    function clearAllData() {
+      if (confirm("⚠️ WARNING!\n\nThis will delete ALL your data!\n\nAre you sure you want to continue?")) {
+        localStorage.removeItem('duties');
+        localStorage.removeItem('notes');
+        localStorage.removeItem('contacts');
+        localStorage.removeItem('courts');
+        localStorage.removeItem('diaries');
+        localStorage.removeItem('vehicles');
+        localStorage.removeItem('firs');
+        localStorage.removeItem('cases');
+        localStorage.removeItem('evidences');
+        location.reload();
+      }
+    }
+
+    // Lock Screen
+    function unlock() {
+      let pin = document.getElementById('pinInput').value;
+      let savedPin = localStorage.getItem("portalPIN");
+      if (!savedPin || pin === savedPin) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("app").style.display = "block";
+        resetLockTimer();
+        updateStats();
+      } else {
+        document.getElementById("lockMsg").innerText = "❌ Wrong PIN!";
+      }
+    }
+    function setPin() {
+      let newPin = document.getElementById("newPin").value;
+      if (newPin.trim() === "") {
+        document.getElementById("pinMsg").innerText = "PIN cannot be empty";
+        return;
+      }
+      localStorage.setItem("portalPIN", newPin);
+      document.getElementById("pinMsg").innerText = "✅ PIN saved!";
+      document.getElementById("newPin").value = "";
+    }
+
+    // Update Dashboard Stats
+    function updateStats() {
+      document.getElementById('statDuties').textContent = (JSON.parse(localStorage.getItem('duties')) || []).length;
+      document.getElementById('statFIR').textContent = (JSON.parse(localStorage.getItem('firs')) || []).length;
+      document.getElementById('statCases').textContent = (JSON.parse(localStorage.getItem('cases')) || []).length;
+      document.getElementById('statCourt').textContent = (JSON.parse(localStorage.getItem('courts')) || []).length;
+      document.getElementById('statDiary').textContent = (JSON.parse(localStorage.getItem('diaries')) || []).length;
+    }
+
+    // Load data
+    window.onload = () => {
+      loadData('duties', 'dutyList');
+      loadData('courts', 'courtList');
+      loadData('diaries', 'diaryList');
+      loadData('vehicles', 'vehicleList');
+      loadData('notes', 'notesList');
+      loadData('contacts', 'contactList');
+      loadData('firs', 'firList');
+      loadData('cases', 'caseList');
+      loadData('evidences', 'evidenceList');
+      updateStats();
+      if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark");
+      }
+    };
+
+    function saveData(key, content) {
+      let items = JSON.parse(localStorage.getItem(key)) || [];
+      items.push(content);
+      localStorage.setItem(key, JSON.stringify(items));
+    }
+
+    function loadData(key, elementId) {
+      let items = JSON.parse(localStorage.getItem(key)) || [];
+      let el = document.getElementById(elementId);
+      if (!el) return;
+      el.innerHTML = "";
+      items.forEach((item, index) => {
+        if (key === "contacts" || key === "duties" || key === "courts" || key === "diaries" || key === "vehicles" || key === "firs" || key === "cases" || key === "evidences") {
+          el.innerHTML += item;
+        } else {
+          let li = document.createElement('li');
+          li.innerHTML = item + ` <button class="btn btn-danger" onclick="deleteItem('${key}',${index})">❌</button>`;
+          li.style.margin = "10px 0";
+          li.style.padding = "10px";
+          li.style.background = "var(--bg-light)";
+          li.style.borderRadius = "8px";
+          el.appendChild(li);
+        }
+      });
+    }
+
+    function deleteItem(key, index) {
+      let items = JSON.parse(localStorage.getItem(key)) || [];
+      items.splice(index, 1);
+      localStorage.setItem(key, JSON.stringify(items));
+      let elementMap = {
+        'contacts': 'contactList', 'duties': 'dutyList',
+        'courts': 'courtList', 'diaries': 'diaryList',
+        'vehicles': 'vehicleList', 'firs': 'firList', 'cases': 'caseList', 'evidences': 'evidenceList'
+      };
+      loadData(key, elementMap[key] || key + "List");
+      updateStats();
+    }
+
+    // Duty
+    function addDuty(e) {
+      e.preventDefault();
+      let date = document.getElementById('dutyDate').value;
+      let time = document.getElementById('dutyTime').value;
+      let place = document.getElementById('dutyPlace').value;
+      let type = document.getElementById('dutyType').value;
+      let row = `<tr><td>${date}</td><td>${time}</td><td>${place}</td><td>${type}</td><td><button class="btn btn-danger" onclick="deleteItem('duties',${document.getElementById('dutyList').rows.length})">❌</button></td></tr>`;
+      document.getElementById('dutyList').innerHTML += row;
+      saveData('duties', row);
+      updateStats();
+      e.target.reset();
+    }
+
+    // Court Dates
+    function addCourt(e) {
+      e.preventDefault();
+      let caseNo = document.getElementById('courtCase').value;
+      let court = document.getElementById('courtName').value;
+      let date = document.getElementById('courtDate').value;
+      let time = document.getElementById('courtTime').value;
+      let accused = document.getElementById('courtAccused').value || '-';
+      let status = document.getElementById('courtStatus').value;
+      let row = `<tr><td>${caseNo}</td><td>${court}</td><td>${date}</td><td>${time}</td><td>${status}</td><td><button class="btn btn-danger" onclick="deleteItem('courts',${document.getElementById('courtList').rows.length})">❌</button></td></tr>`;
+      document.getElementById('courtList').innerHTML += row;
+      saveData('courts', row);
+      e.target.reset();
+    }
+
+    // Daily Diary
+    function addDiary(e) {
+      e.preventDefault();
+      let date = document.getElementById('diaryDate').value;
+      let time = document.getElementById('diaryTime').value;
+      let type = document.getElementById('diaryType').value;
+      let entry = document.getElementById('diaryEntry').value;
+      let row = `<tr><td>${date}</td><td>${time}</td><td>${type}</td><td>${entry.substring(0,40)}...</td><td><button class="btn btn-danger" onclick="deleteItem('diaries',${document.getElementById('diaryList').rows.length})">❌</button></td></tr>`;
+      document.getElementById('diaryList').innerHTML += row;
+      saveData('diaries', row);
+      e.target.reset();
+    }
+
+    // Vehicle Check
+    function addVehicle(e) {
+      e.preventDefault();
+      let number = document.getElementById('vehicleNumber').value;
+      let type = document.getElementById('vehicleType').value;
+      let owner = document.getElementById('vehicleOwner').value || '-';
+      let location = document.getElementById('vehicleLocation').value;
+      let result = document.getElementById('vehicleResult').value;
+      let row = `<tr><td>${number}</td><td>${type}</td><td>${owner}</td><td>${location}</td><td>${result}</td><td><button class="btn btn-danger" onclick="deleteItem('vehicles',${document.getElementById('vehicleList').rows.length})">❌</button></td></tr>`;
+      document.getElementById('vehicleList').innerHTML += row;
+      saveData('vehicles', row);
+      e.target.reset();
+    }
+
+    // Notes
+    function saveNote() {
+      let text = document.getElementById('noteText').value;
+      if (text.trim() === "") return;
+      let li = document.createElement('li');
+      li.innerHTML = text + ` <button class="btn btn-danger" onclick="deleteItem('notes',${document.getElementById('notesList').children.length})">❌</button>`;
+      li.style.margin = "10px 0";
+      li.style.padding = "10px";
+      li.style.background = "var(--bg-light)";
+      li.style.borderRadius = "8px";
+      document.getElementById('notesList').appendChild(li);
+      saveData('notes', text);
+      document.getElementById('noteText').value = "";
+    }
+
+    // Contacts
+    function addContact(e) {
+      e.preventDefault();
+      let name = document.getElementById('contactName').value;
+      let number = document.getElementById('contactNumber').value;
+      let role = document.getElementById('contactRole').value;
+      let row = `<tr><td>${name}</td><td>${number}</td><td>${role}</td><td><a href="tel:${number}" class="btn">📞</a> <button class="btn btn-danger" onclick="deleteItem('contacts',${document.getElementById('contactList').rows.length})">❌</button></td></tr>`;
+      document.getElementById('contactList').innerHTML += row;
+      saveData('contacts', row);
+      e.target.reset();
+    }
+
+    // FIR Management
+    function addFIR(e) {
+      e.preventDefault();
+      let num = document.getElementById('firNumber').value;
+      let date = document.getElementById('firDate').value;
+      let comp = document.getElementById('firComplainant').value;
+      let status = document.getElementById('firStatus').value;
+      let row = `<tr><td>${num}</td><td>${date}</td><td>${comp}</td><td>${status}</td><td><button class="btn btn-danger" onclick="deleteItem('firs',this.closest('tr').rowIndex-1)">❌</button></td></tr>`;
+      document.getElementById('firList').innerHTML += row;
+      saveData('firs', row);
+      e.target.reset();
+    }
+
+    // Case Files
+    function addCase(e) {
+      e.preventDefault();
+      let num = document.getElementById('caseNumber').value;
+      let title = document.getElementById('caseTitle').value;
+      let status = document.getElementById('caseStatus').value;
+      let row = `<tr><td>${num}</td><td>${title}</td><td>${status}</td><td><button class="btn btn-danger" onclick="deleteItem('cases',this.closest('tr').rowIndex-1)">❌</button></td></tr>`;
+      document.getElementById('caseList').innerHTML += row;
+      saveData('cases', row);
+      e.target.reset();
+    }
+
+    // Reports
+    function generateReport(type) {
+      let duties = (JSON.parse(localStorage.getItem('duties')) || []).length;
+      let courts = (JSON.parse(localStorage.getItem('courts')) || []).length;
+      let diaries = (JSON.parse(localStorage.getItem('diaries')) || []).length;
+      let html = `<h3>${type.charAt(0).toUpperCase() + type.slice(1)} Report</h3>`;
+      html += `<p><strong>Generated:</strong> ${new Date().toLocaleString()}</p>`;
+      html += `<hr style="margin:10px 0;">`;
+      html += `<p>📋 Total Duties: ${duties}</p>`;
+      html += `<p>⚖️ Court Dates: ${courts}</p>`;
+      html += `<p>📓 Diary Entries: ${diaries}</p>`;
+      html += `<hr style="margin:10px 0;">`;
+      html += `<p><strong>Attendance:</strong> 95%</p>`;
+      html += `<p><strong>Performance Rating:</strong> Excellent</p>`;
+      document.getElementById('reportContent').innerHTML = html;
+    }
+
+    // Evidence
+    function addEvidence(e) {
+      e.preventDefault();
+      let caseNum = document.getElementById('evidenceCase').value;
+      let name = document.getElementById('evidenceName').value;
+      let type = document.getElementById('evidenceType').value;
+      let row = `<tr><td>${caseNum}</td><td>${name}</td><td>${type}</td><td><button class="btn btn-danger" onclick="deleteItem('evidences',this.closest('tr').rowIndex-1)">❌</button></td></tr>`;
+      document.getElementById('evidenceList').innerHTML += row;
+      saveData('evidences', row);
+      e.target.reset();
+    }
+
+  </script>
+</body>
+</html>
